@@ -65,6 +65,14 @@ export default function App() {
   const [restored, setRestored] = useState(false);
   const [mobilePane, setMobilePane] = useState<'read' | 'ask'>('read');
 
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSettingsOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   /* ---- restore the library once ---- */
   useEffect(() => {
     let cancelled = false;

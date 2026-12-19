@@ -1162,6 +1162,7 @@ table.grid td.best {
 /* ---------------- settings ---------------- */
 
 .settings {
+  animation: popIn 140ms ease both;
   position: absolute;
   top: 48px;
   right: 14px;
@@ -1632,5 +1633,115 @@ table.grid td.best {
   }
   .stage:nth-child(2) {
     border-right: 0;
+  }
+}
+
+/* ---------------- interaction pass ---------------- */
+
+button,
+.tab,
+.doc-row,
+.source,
+.cite,
+.pin,
+.tick,
+.chip {
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    opacity 140ms ease;
+}
+
+button:active,
+.tab:active,
+.cite:active {
+  transform: translateY(1px);
+}
+
+.doc-row:active {
+  transform: scale(0.995);
+}
+
+.tab:focus-visible,
+.doc-row:focus-visible,
+.source:focus-visible,
+.cite:focus-visible,
+.pin:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tab:hover {
+  transform: translateY(-1px);
+}
+
+/* table rows and answer turns arrive rather than appear */
+table.grid tbody tr {
+  animation: rowIn 240ms ease both;
+}
+
+table.grid tbody tr:nth-child(2) { animation-delay: 20ms; }
+table.grid tbody tr:nth-child(3) { animation-delay: 40ms; }
+table.grid tbody tr:nth-child(4) { animation-delay: 60ms; }
+table.grid tbody tr:nth-child(5) { animation-delay: 80ms; }
+table.grid tbody tr:nth-child(6) { animation-delay: 100ms; }
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.answer {
+  animation: answerIn 260ms ease both;
+}
+
+@keyframes answerIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.doc-text mark {
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.progress span {
+  transition: width 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  table.grid tbody tr,
+  .answer {
+    animation: none !important;
+  }
+  button:hover,
+  .tab:hover,
+  button:active {
+    transform: none !important;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
