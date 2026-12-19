@@ -1,0 +1,34 @@
+[
+  {
+    "id": "retrieval-in-practice",
+    "title": "Vector Retrieval in Practice",
+    "file": "retrieval-in-practice.pdf",
+    "kind": "pdf",
+    "pages": 3,
+    "blurb": "Chunking, embeddings, indexes, fusion and reranking, with the failure modes that survive all of them."
+  },
+  {
+    "id": "measuring-retrieval",
+    "title": "Measuring Retrieval Quality",
+    "file": "measuring-retrieval.pdf",
+    "kind": "pdf",
+    "pages": 2,
+    "blurb": "Precision, recall, MRR, nDCG, and what RAG evaluation adds on top of them."
+  },
+  {
+    "id": "getting-text-out",
+    "title": "Getting Text Out",
+    "file": "getting-text-out.pdf",
+    "kind": "pdf",
+    "pages": 2,
+    "blurb": "What breaks between a PDF or DOCX file and a string you can index."
+  },
+  {
+    "id": "chunking-field-notes",
+    "title": "Field Notes: Chunking Comparison",
+    "file": "chunking-field-notes.docx",
+    "kind": "docx",
+    "pages": null,
+    "blurb": "A checklist for comparing chunking strategies without fooling yourself."
+  }
+]
