@@ -17,6 +17,7 @@ import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import mammoth from 'mammoth';
 
 import { BENCHMARK } from '../src/data/benchmark';
+import { assembleDocument, linesFromItems, PdfLine } from '../src/engine/pdfText';
 import { EvalDoc, EvalConfig, evaluateConfig, STRATEGY_SET, MODEL_SET } from '../src/engine/eval';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -40,26 +41,14 @@ async function extractPdf(path: string): Promise<{ text: string; pageOffsets: Ar
     isEvalSupported: false,
     standardFontDataUrl: join(root, 'node_modules', 'pdfjs-dist', 'standard_fonts') + '/',
   }).promise;
-  let text = '';
-  const pageOffsets: Array<{ page: number; start: number }> = [];
+
+  const pages: PdfLine[][] = [];
   for (let page = 1; page <= doc.numPages; page++) {
     const content = await doc.getPage(page);
-    const items = await content.getTextContent();
-    let pageText = '';
-    let previousY: number | null = null;
-    for (const item of items.items as Array<{ str?: string; transform?: number[]; hasEOL?: boolean }>) {
-      if (typeof item.str !== 'string') continue;
-      const y = item.transform ? Math.round(item.transform[5]) : null;
-      if (pageText && previousY !== null && y !== null && Math.abs(y - previousY) > 2) pageText += '\n';
-      else if (pageText && !pageText.endsWith('\n')) pageText += ' ';
-      pageText += item.str;
-      if (item.hasEOL) pageText += '\n';
-      previousY = y;
-    }
-    pageOffsets.push({ page, start: text.length });
-    text += pageText.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim() + '\n\n';
+    const textContent = await content.getTextContent();
+    pages.push(linesFromItems(textContent.items as Array<{ str: string; transform: number[]; width?: number }>));
   }
-  return { text, pageOffsets };
+  return assembleDocument(pages);
 }
 
 async function main() {
