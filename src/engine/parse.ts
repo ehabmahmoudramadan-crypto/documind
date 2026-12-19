@@ -10,6 +10,8 @@ import * as pdfjs from 'pdfjs-dist';
 import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import mammoth from 'mammoth';
 
+import { assembleDocument, linesFromItems, PdfLine } from './pdfText';
+
 pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
 
 export type ParseErrorCode = 'no-text-layer' | 'encrypted' | 'unsupported' | 'empty';
@@ -44,28 +46,17 @@ export async function parsePdf(
     throw new ParseError('unsupported', 'pdf.js could not open this file. It may be corrupted or not a real PDF.');
   }
 
-  let text = '';
-  const pageOffsets: Array<{ page: number; start: number }> = [];
-
+  const pages: PdfLine[][] = [];
   for (let page = 1; page <= doc.numPages; page++) {
     onProgress?.(page, doc.numPages);
     const content = await doc.getPage(page);
-    const items = await content.getTextContent();
-    let pageText = '';
-    let previousY: number | null = null;
-    for (const item of items.items as Array<{ str?: string; transform?: number[]; hasEOL?: boolean }>) {
-      if (typeof item.str !== 'string') continue;
-      const y = item.transform ? Math.round(item.transform[5]) : null;
-      if (pageText && previousY !== null && y !== null && Math.abs(y - previousY) > 2) pageText += '\n';
-      else if (pageText && !pageText.endsWith('\n')) pageText += ' ';
-      pageText += item.str;
-      if (item.hasEOL) pageText += '\n';
-      previousY = y;
-    }
-    pageOffsets.push({ page, start: text.length });
-    text += pageText.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim() + '\n\n';
+    const textContent = await content.getTextContent();
+    pages.push(
+      linesFromItems(textContent.items as Array<{ str: string; transform: number[]; width?: number }>),
+    );
   }
 
+  const { text, pageOffsets } = assembleDocument(pages);
   const clean = text.trim();
   const perPage = doc.numPages ? clean.length / doc.numPages : 0;
   if (perPage < 40) {
