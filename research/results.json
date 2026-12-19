@@ -1,0 +1,485 @@
+{
+  "generatedAt": "2026-12-19T00:27:09.330Z",
+  "corpus": [
+    {
+      "id": "retrieval-in-practice",
+      "title": "Vector Retrieval in Practice",
+      "pages": 3,
+      "chars": 6992
+    },
+    {
+      "id": "measuring-retrieval",
+      "title": "Measuring Retrieval Quality",
+      "pages": 2,
+      "chars": 4513
+    },
+    {
+      "id": "getting-text-out",
+      "title": "Getting Text Out",
+      "pages": 2,
+      "chars": 3478
+    },
+    {
+      "id": "chunking-field-notes",
+      "title": "Field Notes: Chunking Comparison",
+      "pages": null,
+      "chars": 2443
+    }
+  ],
+  "queries": 16,
+  "size": 700,
+  "overlap": 120,
+  "results": [
+    {
+      "strategy": "fixed",
+      "model": "tfidf",
+      "chunks": 28,
+      "meanChars": 739,
+      "meanTokens": 123,
+      "buildMs": 44,
+      "recall5": 0.9375,
+      "hit1": 0.9375,
+      "precision5": 0.23750000000000004,
+      "mrr": 0.9375,
+      "ndcg10": 0.9160606980406449,
+      "contextPrecision": 0.25208333333333327,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.7217772699651376,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "model": "lsa",
+      "chunks": 28,
+      "meanChars": 739,
+      "meanTokens": 123,
+      "buildMs": 105,
+      "recall5": 0.9375,
+      "hit1": 0.9375,
+      "precision5": 0.23750000000000004,
+      "mrr": 0.9375,
+      "ndcg10": 0.9210781487188833,
+      "contextPrecision": 0.19791666666666663,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.722606235417223,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "model": "hash",
+      "chunks": 28,
+      "meanChars": 739,
+      "meanTokens": 123,
+      "buildMs": 34,
+      "recall5": 0.75,
+      "hit1": 0.5,
+      "precision5": 0.17500000000000002,
+      "mrr": 0.6059027777777777,
+      "ndcg10": 0.6388203926095684,
+      "contextPrecision": 0.14583333333333331,
+      "contextRecall": 0.75,
+      "faithfulness": 1,
+      "answerRelevance": 0.6538684348435417,
+      "missed": [
+        "q02",
+        "q12",
+        "q13"
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "model": "bm25",
+      "chunks": 28,
+      "meanChars": 739,
+      "meanTokens": 123,
+      "buildMs": 12,
+      "recall5": 0.9375,
+      "hit1": 0.875,
+      "precision5": 0.23750000000000004,
+      "mrr": 0.90625,
+      "ndcg10": 0.9078113145750558,
+      "contextPrecision": 0.2625,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.71628057570725,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "model": "hybrid",
+      "chunks": 28,
+      "meanChars": 739,
+      "meanTokens": 123,
+      "buildMs": 11,
+      "recall5": 0.9375,
+      "hit1": 0.9375,
+      "precision5": 0.18750000000000003,
+      "mrr": 0.9375,
+      "ndcg10": 0.9260955993971215,
+      "contextPrecision": 0.21041666666666659,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.6308027351666364,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "sentence",
+      "model": "tfidf",
+      "chunks": 30,
+      "meanChars": 705,
+      "meanTokens": 117,
+      "buildMs": 22,
+      "recall5": 0.9375,
+      "hit1": 0.8125,
+      "precision5": 0.20000000000000007,
+      "mrr": 0.859375,
+      "ndcg10": 0.8562334086007002,
+      "contextPrecision": 0.22083333333333327,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.7293978200501178,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "sentence",
+      "model": "lsa",
+      "chunks": 30,
+      "meanChars": 705,
+      "meanTokens": 117,
+      "buildMs": 84,
+      "recall5": 0.9375,
+      "hit1": 0.8125,
+      "precision5": 0.22500000000000003,
+      "mrr": 0.8645833333333333,
+      "ndcg10": 0.8831831095982161,
+      "contextPrecision": 0.18749999999999997,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.7350004671592181,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "sentence",
+      "model": "hash",
+      "chunks": 30,
+      "meanChars": 705,
+      "meanTokens": 117,
+      "buildMs": 17,
+      "recall5": 0.75,
+      "hit1": 0.5625,
+      "precision5": 0.15,
+      "mrr": 0.6385416666666666,
+      "ndcg10": 0.6765385226435912,
+      "contextPrecision": 0.13541666666666666,
+      "contextRecall": 0.8125,
+      "faithfulness": 1,
+      "answerRelevance": 0.6230294609850837,
+      "missed": [
+        "q12",
+        "q13"
+      ]
+    },
+    {
+      "strategy": "sentence",
+      "model": "bm25",
+      "chunks": 30,
+      "meanChars": 705,
+      "meanTokens": 117,
+      "buildMs": 11,
+      "recall5": 0.9375,
+      "hit1": 0.875,
+      "precision5": 0.22500000000000003,
+      "mrr": 0.90625,
+      "ndcg10": 0.9144331095982161,
+      "contextPrecision": 0.23124999999999996,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.7190738865657147,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "sentence",
+      "model": "hybrid",
+      "chunks": 30,
+      "meanChars": 705,
+      "meanTokens": 117,
+      "buildMs": 24,
+      "recall5": 0.8125,
+      "hit1": 0.8125,
+      "precision5": 0.17500000000000002,
+      "mrr": 0.8125,
+      "ndcg10": 0.7998576805965641,
+      "contextPrecision": 0.18958333333333327,
+      "contextRecall": 0.8125,
+      "faithfulness": 1,
+      "answerRelevance": 0.6071733419972819,
+      "missed": [
+        "q01",
+        "q09",
+        "q12"
+      ]
+    },
+    {
+      "strategy": "recursive",
+      "model": "tfidf",
+      "chunks": 24,
+      "meanChars": 724,
+      "meanTokens": 120,
+      "buildMs": 9,
+      "recall5": 0.9375,
+      "hit1": 0.8125,
+      "precision5": 0.21250000000000002,
+      "mrr": 0.875,
+      "ndcg10": 0.8952722598242955,
+      "contextPrecision": 0.23124999999999996,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.7486824718724349,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "recursive",
+      "model": "lsa",
+      "chunks": 24,
+      "meanChars": 724,
+      "meanTokens": 120,
+      "buildMs": 54,
+      "recall5": 0.9375,
+      "hit1": 0.8125,
+      "precision5": 0.21250000000000002,
+      "mrr": 0.875,
+      "ndcg10": 0.8952722598242955,
+      "contextPrecision": 0.17708333333333331,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.7265523877056196,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "recursive",
+      "model": "hash",
+      "chunks": 24,
+      "meanChars": 724,
+      "meanTokens": 120,
+      "buildMs": 11,
+      "recall5": 0.6875,
+      "hit1": 0.5,
+      "precision5": 0.15,
+      "mrr": 0.6000744047619048,
+      "ndcg10": 0.6586332187085927,
+      "contextPrecision": 0.14583333333333334,
+      "contextRecall": 0.75,
+      "faithfulness": 1,
+      "answerRelevance": 0.605693414567203,
+      "missed": [
+        "q12",
+        "q13"
+      ]
+    },
+    {
+      "strategy": "recursive",
+      "model": "bm25",
+      "chunks": 24,
+      "meanChars": 724,
+      "meanTokens": 120,
+      "buildMs": 9,
+      "recall5": 0.9375,
+      "hit1": 0.8125,
+      "precision5": 0.21250000000000002,
+      "mrr": 0.875,
+      "ndcg10": 0.8952722598242955,
+      "contextPrecision": 0.23124999999999996,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.7126332888329628,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "recursive",
+      "model": "hybrid",
+      "chunks": 24,
+      "meanChars": 724,
+      "meanTokens": 120,
+      "buildMs": 9,
+      "recall5": 0.875,
+      "hit1": 0.8125,
+      "precision5": 0.17500000000000002,
+      "mrr": 0.828125,
+      "ndcg10": 0.829689007283988,
+      "contextPrecision": 0.19999999999999993,
+      "contextRecall": 0.875,
+      "faithfulness": 1,
+      "answerRelevance": 0.6217423996831641,
+      "missed": [
+        "q02",
+        "q12"
+      ]
+    },
+    {
+      "strategy": "semantic",
+      "model": "tfidf",
+      "chunks": 23,
+      "meanChars": 756,
+      "meanTokens": 125,
+      "buildMs": 10,
+      "recall5": 0.9375,
+      "hit1": 0.8125,
+      "precision5": 0.18750000000000003,
+      "mrr": 0.875,
+      "ndcg10": 0.8913662191964322,
+      "contextPrecision": 0.21041666666666659,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.7134134315895168,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "semantic",
+      "model": "lsa",
+      "chunks": 23,
+      "meanChars": 756,
+      "meanTokens": 125,
+      "buildMs": 36,
+      "recall5": 0.9375,
+      "hit1": 0.8125,
+      "precision5": 0.18750000000000003,
+      "mrr": 0.875,
+      "ndcg10": 0.8913662191964322,
+      "contextPrecision": 0.15624999999999997,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.6882774237024102,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "semantic",
+      "model": "hash",
+      "chunks": 23,
+      "meanChars": 756,
+      "meanTokens": 125,
+      "buildMs": 12,
+      "recall5": 0.75,
+      "hit1": 0.4375,
+      "precision5": 0.15,
+      "mrr": 0.5895833333333333,
+      "ndcg10": 0.6586288296337677,
+      "contextPrecision": 0.13541666666666666,
+      "contextRecall": 0.8125,
+      "faithfulness": 1,
+      "answerRelevance": 0.6288646301413205,
+      "missed": [
+        "q12",
+        "q13"
+      ]
+    },
+    {
+      "strategy": "semantic",
+      "model": "bm25",
+      "chunks": 23,
+      "meanChars": 756,
+      "meanTokens": 125,
+      "buildMs": 9,
+      "recall5": 0.9375,
+      "hit1": 0.875,
+      "precision5": 0.18750000000000003,
+      "mrr": 0.90625,
+      "ndcg10": 0.9144331095982161,
+      "contextPrecision": 0.21041666666666659,
+      "contextRecall": 0.9375,
+      "faithfulness": 1,
+      "answerRelevance": 0.6609540757765023,
+      "missed": [
+        "q12"
+      ]
+    },
+    {
+      "strategy": "semantic",
+      "model": "hybrid",
+      "chunks": 23,
+      "meanChars": 756,
+      "meanTokens": 125,
+      "buildMs": 9,
+      "recall5": 0.8125,
+      "hit1": 0.8125,
+      "precision5": 0.1625,
+      "mrr": 0.8203125,
+      "ndcg10": 0.832216554799108,
+      "contextPrecision": 0.18958333333333327,
+      "contextRecall": 0.8125,
+      "faithfulness": 1,
+      "answerRelevance": 0.5898615561761935,
+      "missed": [
+        "q02",
+        "q12"
+      ]
+    }
+  ],
+  "sweep": [
+    {
+      "size": 300,
+      "chunks": 54,
+      "recall5": 0.8125,
+      "hit1": 0.8125,
+      "mrr": 0.8125,
+      "precision5": 0.17500000000000002
+    },
+    {
+      "size": 500,
+      "chunks": 33,
+      "recall5": 0.875,
+      "hit1": 0.875,
+      "mrr": 0.875,
+      "precision5": 0.18750000000000003
+    },
+    {
+      "size": 700,
+      "chunks": 24,
+      "recall5": 0.875,
+      "hit1": 0.8125,
+      "mrr": 0.828125,
+      "precision5": 0.17500000000000002
+    },
+    {
+      "size": 1000,
+      "chunks": 19,
+      "recall5": 0.9375,
+      "hit1": 0.9375,
+      "mrr": 0.9375,
+      "precision5": 0.18750000000000003
+    },
+    {
+      "size": 1400,
+      "chunks": 14,
+      "recall5": 0.9375,
+      "hit1": 0.9375,
+      "mrr": 0.9479166666666667,
+      "precision5": 0.18750000000000003
+    }
+  ]
+}
