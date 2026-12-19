@@ -1,9 +1,9 @@
 name: seed
 
 # One-shot import: unpacks the uploaded source archive (which carries the real
-# git history) and force-pushes it to main. The workflow file itself is kept in
-# the pushed tree, byte for byte, because the Actions token is not allowed to
-# create or update anything under .github/workflows.
+# git history) and force-pushes it to main. The workflow file in the pushed
+# tree is copied from the checkout, so the import never changes anything under
+# .github/workflows — the Actions token is not allowed to do that.
 on:
   push:
     branches: [main]
@@ -26,7 +26,13 @@ jobs:
           base64 -d seed.b64 > /tmp/source.tar.gz
           tar -xzf /tmp/source.tar.gz -C /tmp/seed
           cd /tmp/seed
+          mkdir -p .github/workflows
+          cp "$GITHUB_WORKSPACE/.github/workflows/seed.yml" .github/workflows/seed.yml
           git config user.name "Ehab Mahmoud"
           git config user.email "ehabmahmoudramadan@gmail.com"
+          git add -A
+          git commit -m "chore: keep the import workflow in the tree" || true
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin HEAD:main
+
+# re-import trigger: 031313
