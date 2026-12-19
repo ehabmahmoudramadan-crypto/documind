@@ -136,7 +136,7 @@ export function evaluateConfig(
     chunks.push(...chunkDocument(doc.id, doc.text, chunkOptions, doc.pageOffsets));
   }
   const stats = chunkStats(chunks);
-  const index = new SearchIndex(chunks, config.model === 'hybrid' ? 'tfidf' : config.model);
+  const index = new SearchIndex(chunks, config.model);
   const docMeta = docs.map((doc) => ({ id: doc.id, title: doc.title }));
 
   const perQuery: QueryOutcome[] = [];

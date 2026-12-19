@@ -130,6 +130,20 @@ export function sentences(text: string): Sentence[] {
   return out;
 }
 
+/** Paragraph spans, so sentences can be segmented one paragraph at a time. */
+export function paragraphs(text: string): Sentence[] {
+  const out: Sentence[] = [];
+  let cursor = 0;
+  for (const piece of text.split(/\n{2,}/)) {
+    const at = text.indexOf(piece, cursor);
+    const start = at < 0 ? cursor : at;
+    const clean = piece.trim();
+    if (clean) out.push({ text: clean, start, end: start + piece.length });
+    cursor = start + piece.length;
+  }
+  return out;
+}
+
 /* ------------------------------------------------------------------ */
 /* Porter stemmer (compact). Index and query share it, so small        */
 /* deviations from the published algorithm cost nothing.              */

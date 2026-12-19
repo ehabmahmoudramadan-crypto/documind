@@ -116,7 +116,9 @@ export interface IndexStats {
  */
 export class SearchIndex {
   readonly chunks: Chunk[];
-  readonly model: ModelId;
+  readonly model: ModelId | 'hybrid';
+  /** The dense model used when the caller asked for hybrid fusion. */
+  readonly denseModel: ModelId;
   readonly stats: IndexStats;
 
   private idf = new Map<string, number>();
@@ -132,17 +134,20 @@ export class SearchIndex {
     avgLength: 1,
   };
 
-  constructor(chunks: Chunk[], model: ModelId) {
+  constructor(chunks: Chunk[], model: ModelId | 'hybrid') {
     const started = performance.now();
     this.chunks = chunks;
     this.model = model;
+    // Hybrid fuses a dense latent model with BM25: one side captures meaning,
+    // the other exact strings, and rank fusion avoids comparing their scores.
+    this.denseModel = model === 'hybrid' ? 'lsa' : model;
     this.buildTfidf();
-    if (model === 'lsa') this.buildLsa();
-    if (model === 'hash') this.buildHashed();
+    if (this.denseModel === 'lsa') this.buildLsa();
+    if (this.denseModel === 'hash') this.buildHashed();
     this.buildBm25();
     this.stats = {
-      model,
-      dims: model === 'tfidf' || model === 'bm25' ? this.termIndex.size : this.denseDims,
+      model: this.denseModel,
+      dims: this.denseModel === 'tfidf' || this.denseModel === 'bm25' ? this.termIndex.size : this.denseDims,
       vocabulary: this.termIndex.size,
       chunks: chunks.length,
       buildMs: Math.round(performance.now() - started),
@@ -340,7 +345,7 @@ export class SearchIndex {
   }
 
   private queryDense(query: string): Float64Array {
-    if (this.model === 'hash') return this.hashVector(query);
+    if (this.denseModel === 'hash') return this.hashVector(query);
     // LSA projection: q^T A v_j / sqrt(lambda_j)
     const sparse = this.querySparse(query);
     const termSpace = new Map<number, number>();
@@ -384,7 +389,7 @@ export class SearchIndex {
   score(query: string, mode: ModelId | 'hybrid'): Hit[] {
     const hits: Hit[] = [];
     if (mode === 'hybrid') {
-      const dense = this.score(query, this.model === 'bm25' ? 'tfidf' : this.model);
+      const dense = this.score(query, this.denseModel === 'bm25' ? 'tfidf' : this.denseModel);
       const lexical = this.score(query, 'bm25');
       const k = 60;
       const fused = new Map<number, number>();
@@ -445,7 +450,7 @@ export class SearchIndex {
     const picked: Hit[] = [];
     const vectorOf = (chunk: Chunk) => {
       const id = this.chunks.indexOf(chunk);
-      return this.model === 'hash' || this.model === 'lsa'
+      return this.denseModel === 'hash' || this.denseModel === 'lsa'
         ? this.denseDocs[id]
         : this.tfidfDocs[id];
     };

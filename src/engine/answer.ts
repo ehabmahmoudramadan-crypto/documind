@@ -10,7 +10,7 @@
 
 import { Chunk } from './chunk';
 import { Hit, ModelId, SearchIndex } from './embed';
-import { contentTokens, sentences } from './text';
+import { contentTokens, paragraphs, sentences } from './text';
 
 export interface DocMeta {
   id: string;
@@ -68,6 +68,21 @@ export function expandQuery(query: string, history: string[] = []): string {
     .join(' ')}`;
 }
 
+/**
+ * A heading is not an answer. Chunk text often opens with one, and a heading
+ * shares vocabulary with the question, so it scores well without saying
+ * anything. These are dropped before ranking.
+ */
+function looksLikeHeading(text: string): boolean {
+  const trimmed = text.trim();
+  if (!trimmed) return true;
+  if (/^(\d+(\.\d+)*)\s+\S/.test(trimmed) && !/[.!?]$/.test(trimmed)) return true;
+  if (/^[A-Z0-9\s&:,'-]{4,}$/.test(trimmed) && !/[.!?]$/.test(trimmed)) return true;
+  const words = trimmed.split(/\s+/);
+  if (words.length <= 7 && !/[.!?]$/.test(trimmed)) return true;
+  return false;
+}
+
 interface Candidate {
   text: string;
   start: number;
@@ -117,10 +132,19 @@ export function answerQuestion(
 
   const candidates: Candidate[] = [];
   for (const hit of retrieved) {
-    const chunkSentences = sentences(hit.chunk.text);
+    // Segment one paragraph at a time: a heading is its own paragraph, so it
+    // stays a separate candidate instead of being glued to the sentence below.
+    const chunkSentences: Array<{ text: string; start: number }> = [];
+    for (const paragraph of paragraphs(hit.chunk.text)) {
+      if (looksLikeHeading(paragraph.text)) continue;
+      for (const sentence of sentences(paragraph.text)) {
+        chunkSentences.push({ text: sentence.text, start: paragraph.start + sentence.start });
+      }
+    }
     chunkSentences.forEach((sentence, position) => {
       const terms = contentTokens(sentence.text);
       if (terms.length < 4) return;
+      if (looksLikeHeading(sentence.text)) return;
       let matched = 0;
       for (const term of new Set(terms)) if (termSet.has(term)) matched++;
       const coverage = termSet.size ? matched / termSet.size : 0;
@@ -131,7 +155,7 @@ export function answerQuestion(
       candidates.push({
         text: sentence.text,
         start: hit.chunk.start + sentence.start,
-        end: hit.chunk.start + sentence.end,
+        end: hit.chunk.start + sentence.start + sentence.text.length,
         chunk: hit.chunk,
         chunkScore: hit.score,
         position,
