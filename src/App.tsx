@@ -5,6 +5,7 @@ import { Citation } from './engine/answer';
 import { ParseError, loadDemoCorpus, parseFile } from './engine/parse';
 import { StoredDoc, clearDocs, deleteDoc, loadDocs, saveDocs } from './engine/store';
 import Reader from './components/Reader';
+import Hero from './components/Hero';
 import AskPanel from './components/AskPanel';
 import ResearchView from './components/ResearchView';
 import NotesView from './components/NotesView';
@@ -472,9 +473,26 @@ export default function App() {
         </div>
       </aside>
 
-      <main className="main" data-pane={mobilePane}>
-        {tab === 'workspace' &&
-          (active ? (
+      <main
+        className={`main${tab === 'workspace' ? ' has-hero' : ''}${tab === 'workspace' && !active ? ' is-empty' : ''}`}
+        data-pane={mobilePane}
+      >
+        {tab === 'workspace' && (
+          <Hero
+            dense={!!active}
+            documents={docs.length}
+            pages={docs.reduce((total, doc) => total + doc.pages, 0)}
+            chunks={chunks.length}
+            buildMs={buildMs}
+            hasIndex={!!index}
+            hasDemo={docs.some((doc) => doc.demo)}
+            onLoadDemo={() => void loadDemo()}
+            onAddFile={() => fileInput.current?.click()}
+          />
+        )}
+
+        {tab === 'workspace' && active && (
+          <>
             <>
               <div className="reader-wrap">
                 <div className="mobile-docs" role="tablist" aria-label="Documents">
@@ -514,99 +532,8 @@ export default function App() {
                 focusN={focusN}
               />
             </>
-          ) : (
-            <>
-              <div className="reader-wrap">
-                <div className="first-run">
-                  <div className="first-kicker">
-                    <span className="mono">Document intelligence · runs in your browser</span>
-                    <span className="rule" />
-                  </div>
-                  <h1>
-                    Read the documents.
-                    <br />
-                    <span>Keep the receipts.</span>
-                  </h1>
-                  <p className="lede">
-                    Drop in a PDF or a DOCX. DocuMind extracts the text, splits it into chunks, indexes every chunk and
-                    answers your questions with the passage each sentence came from. No server, no API key, and no
-                    document leaves this tab.
-                  </p>
-                  <div className="first-actions">
-                    <button className="btn btn-primary" onClick={() => void loadDemo()}>
-                      <IconDoc size={14} />
-                      Load the demo corpus
-                    </button>
-                    <button className="btn" onClick={() => fileInput.current?.click()}>
-                      <IconPlus />
-                      Add your own file
-                    </button>
-                    <span className="mono" style={{ marginLeft: 4 }}>
-                      or drop a file on the library
-                    </span>
-                  </div>
-
-                  <div className="pipeline">
-                    <div className="stage">
-                      <span className="num">01</span>
-                      <svg viewBox="0 0 44 44" aria-hidden="true">
-                        <rect x="9" y="6" width="26" height="32" rx="1" stroke="currentColor" fill="none" />
-                        <path d="M14 14h16M14 19h16M14 24h11M14 29h14" stroke="currentColor" />
-                      </svg>
-                      <h3>Parse</h3>
-                      <p>pdf.js reads every page and rebuilds paragraphs; mammoth does the same for DOCX.</p>
-                    </div>
-                    <div className="stage">
-                      <span className="num">02</span>
-                      <svg viewBox="0 0 44 44" aria-hidden="true">
-                        <rect x="7" y="8" width="30" height="6" rx="1" stroke="currentColor" fill="none" />
-                        <rect x="7" y="17" width="22" height="6" rx="1" stroke="currentColor" fill="none" />
-                        <rect x="7" y="26" width="27" height="6" rx="1" stroke="currentColor" fill="none" />
-                        <path d="M4 6v30" stroke="currentColor" strokeDasharray="2 2" />
-                      </svg>
-                      <h3>Chunk</h3>
-                      <p>Four strategies, each keeping character offsets so a citation can point at a line.</p>
-                    </div>
-                    <div className="stage">
-                      <span className="num">03</span>
-                      <svg viewBox="0 0 44 44" aria-hidden="true">
-                        <path d="M8 12h26M8 20h18M8 28h11M8 36h6" stroke="currentColor" strokeWidth="3" />
-                      </svg>
-                      <h3>Retrieve</h3>
-                      <p>TF-IDF, LSA, hashed n-grams or BM25, fused and reranked with MMR.</p>
-                    </div>
-                    <div className="stage">
-                      <span className="num">04</span>
-                      <svg viewBox="0 0 44 44" aria-hidden="true">
-                        <path d="M10 12h24M10 18h20M10 24h22" stroke="currentColor" />
-                        <circle cx="32" cy="32" r="6" stroke="currentColor" fill="none" />
-                        <text x="32" y="35.5" fontSize="8" textAnchor="middle" fill="currentColor" stroke="none">
-                          1
-                        </text>
-                      </svg>
-                      <h3>Answer</h3>
-                      <p>Sentences from your documents, each carrying the passage it came from.</p>
-                    </div>
-                  </div>
-
-                  <p className="first-note">
-                    The demo corpus is four documents written for this project, plus sixteen labelled questions used to
-                    score every chunker against every model. Open the <strong>Research</strong> tab to run that
-                    comparison yourself.
-                  </p>
-                </div>
-              </div>
-              <AskPanel
-                index={index}
-                docs={docs.map((doc) => ({ id: doc.id, title: doc.title }))}
-                model={model}
-                modelLabel={MODEL_LABEL[String(model)] ?? String(model)}
-                onCitations={(next) => setCitations(next)}
-                onFocus={focusCitation}
-                focusN={focusN}
-              />
-            </>
-          ))}
+          </>
+        )}
 
         {tab === 'research' && <ResearchView />}
         {tab === 'notes' && <NotesView />}
