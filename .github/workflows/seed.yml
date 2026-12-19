@@ -1,0 +1,36 @@
+name: seed
+
+# One-shot import: unpacks the uploaded source archive (with its git history),
+# force-pushes it to main, then asks Pages to build. The workflow disappears in
+# the same push, because the archive does not contain it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/seed.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack the archive and push the history
+        run: |
+          mkdir -p /tmp/seed
+          base64 -d seed.b64 > /tmp/source.tar.gz
+          tar -xzf /tmp/source.tar.gz -C /tmp/seed
+          cd /tmp/seed
+          git config user.name "Ehab Mahmoud"
+          git config user.email "ehabmahmoudramadan@gmail.com"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin HEAD:main
+
+      - name: Start the Pages build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" -f ref=main
