@@ -1,17 +1,18 @@
 name: seed
 
-# One-shot import: unpacks the uploaded source archive (with its git history),
-# force-pushes it to main, then asks Pages to build. The workflow disappears in
-# the same push, because the archive does not contain it.
+# One-shot import: unpacks the uploaded source archive (which carries the real
+# git history) and force-pushes it to main. The workflow file itself is kept in
+# the pushed tree, byte for byte, because the Actions token is not allowed to
+# create or update anything under .github/workflows.
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/seed.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   seed:
@@ -29,8 +30,3 @@ jobs:
           git config user.email "ehabmahmoudramadan@gmail.com"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin HEAD:main
-
-      - name: Start the Pages build
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" -f ref=main
