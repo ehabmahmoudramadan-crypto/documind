@@ -2173,11 +2173,11 @@ table.grid tbody tr:nth-child(6) { animation-delay: 100ms; }
   }
 }
 
-/* centre the statement in the empty state so the band does not leave a dead floor */
+/* the empty band centres its statement without ever clipping the top of it */
 .main.is-empty .hero {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
 }
 
 .main.is-empty .hero-inner {
